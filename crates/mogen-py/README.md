@@ -1,5 +1,15 @@
 # mogen
 
+**We’ve retired the Python API along with [MoGen](https://github.com/krazyjakee/MoGen#why-we-retired-mogen).**
+
+We built MoGen to simplify 3D models so LLMs could describe them in a
+compact language. We were solving the wrong problem. LLMs can now write
+Python scripts that create detailed models directly in Blender with ease.
+
+Thank you to everyone who tried the Python API, helped out, and shared feedback along the way.
+
+## Overview
+
 Create, edit and compile 3D models from Python. `mogen` is the Python API
 for [MoGen](https://github.com/krazyjakee/MoGen). You build a model as
 `.mog` source, MoGen's declarative 3D language, and compile it to glTF 2.0

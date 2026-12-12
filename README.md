@@ -1,21 +1,31 @@
 # MoGen — procedural 3D model generator
 
+## Why we retired MoGen
+
+We built MoGen to make 3D models simple enough for large language models
+(LLMs) to describe. An LLM could write a short `.mog` file and let MoGen
+work out the geometry.
+
+We were solving the wrong problem. LLMs can now write Python scripts that
+build detailed models directly in Blender with ease. We no longer see a
+reason to ask them to learn a separate modelling language for that job.
+
+Thank you to everyone who tried MoGen, shared models, reported bugs, and
+gave us feedback along the way. Your help shaped this project.
+
+We've retired MoGen Studio, the MoGHub community site, and the related
+tools too. The source, examples, and instructions below remain available
+for anyone working with existing `.mog` files. Please avoid the old MoGHub
+domain, including the default server in older releases.
+
+## Project overview
+
 ![MoGen Studio](assets/screenshot.png)
 
-`mogen` turns a compact, declarative DSL into `.glb` assets. It is designed to be the
-deterministic backend of an LLM-driven 3D generation pipeline: the language model writes
-high-level structured scenes, `mogen` expands them into real geometry.
-
-Written in Rust. No runtime, no graph editor, no dependencies on a game engine — just a
-small parser, a scene graph, a mesh library, and a glTF exporter.
+`mogen` turns scenes written in the `.mog` language into `.glb` assets.
+It combines a Rust parser, scene graph, mesh library, and glTF exporter.
 
 <video src="https://github.com/krazyjakee/MoGen/raw/refs/heads/master/assets/demo.mp4" controls></video>
-
-## Why
-
-LLMs are good at structure and intent, bad at floating-point geometry. The DSL lets the
-model decide *what* to build — parts, roles, relationships — while deterministic Rust
-code decides *how*. Small outputs, cheap iteration, no hallucinated triangles.
 
 ## Features
 
@@ -171,9 +181,8 @@ mogen textures   <file.mog>                        # generate albedo + derived P
 mogen thumbnail  <file.mog> --out preview.png      # headless PNG render
 mogen pack|unpack                                  # experimental MOGB binary container
 mogen inspect    <file.glb>                        # summarize a GLB
-mogen moghub     discover --query chair            # MoGHub community
 mogen mcp                                          # stdio MCP server
-mogen auth       status                            # OAuth / MoGHub sign-in
+mogen auth       status                            # OAuth status
 mogen update                                       # self-update
 ```
 
@@ -211,27 +220,14 @@ sign-in fails, set `GEMINI_API_KEY` as a fallback.
 Provider table, credential precedence, and auth details:
 [`docs/cli.md#providers-and-credentials`](docs/cli.md#providers-and-credentials).
 
-## Contributing
-
-Issues and PRs welcome. Good first targets:
-
-- more primitives or parameterized modules in `mogen-geom`
-- validation passes in `mogen-dsl/src/lower.rs` (unknown attrs, out-of-range values)
-- a second exporter alongside GLB
-- snapshot/round-trip tests for the example scenes
+## Tests
 
 Run the test suite with `./scripts/run-tests.sh`.
 
-## 💖 Support Me
-Hi! I’m krazyjakee 🎮, creator and maintain­er of the *NodotProject* - a suite of open‑source Godot tools (e.g. Nodot, Gedis, GedisQueue etc) that empower game developers to build faster and maintain cleaner code.
+## Support my other projects
 
-I’m looking for sponsors to help sustain and grow the project: more dev time, better docs, more features, and deeper community support. Your support means more stable, polished tools used by indie makers and studios alike.
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/krazyjakee)
-
-Every contribution helps maintain and improve this project. And encourage me to make more projects like this!
-
-*This is optional support. The tool remains free and open-source regardless.*
+If you enjoyed MoGen, you can [support my work on Ko-fi](https://ko-fi.com/krazyjakee),
+including the open-source Godot tools in the NodotProject.
 
 ## License
 

@@ -137,6 +137,9 @@ mogen auth moghub      {login,status,logout}
 | `antigravity` | Google OAuth, image gen via Cloud Code Assist (required for OAuth `textures`) | `~/.mogen/antigravity_auth.json` |
 | `moghub` | MoGHub session | `~/.mogen/moghub_auth.json` |
 
+The public MoGHub service has been retired. Only sign in to an instance you
+trust, and specify its URL with `--server`. Avoid the old default domain.
+
 Logins use a loopback browser handshake (Google on port `51121`; MoGHub via
 `<server>/api/auth/desktop/start`). Files are mode `0600` on Unix. The MoGHub
 session is shared with Studio's Community window.
@@ -151,7 +154,7 @@ session is shared with Studio's Community window.
 
 ```sh
 mogen auth gemini-cli login
-mogen auth moghub login --server https://staging.moghub.org
+mogen auth moghub login --server http://localhost:3000
 mogen auth gemini-cli logout
 ```
 
@@ -531,8 +534,9 @@ Also accepts `--provider`, `--model`, `--max-repair-iters`, `--budget-tokens`,
 
 Browse, download, like, comment on, and publish to MoGHub from the terminal. Write verbs
 (`publish`, `comment`, `like`/`unlike`, `notifications`) need
-[`mogen auth moghub login`](#auth). The server comes from the session file, default
-`https://moghub.org`; every verb accepts `--server <URL>`. Models are referenced as
+[`mogen auth moghub login`](#auth). The public service has been retired. For a
+self-hosted instance, use `--server <URL>` or a session saved for that instance.
+Avoid the old default domain. Models are referenced as
 `<user>/<slug>` (leading `@` optional).
 
 ```sh
